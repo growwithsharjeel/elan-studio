@@ -1,397 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ÉLAN STUDIO — Modern Fashion, Timeless Elegance.">
-  <title>ÉLAN STUDIO | Modern Fashion</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; color: #111; background: #fff; }
-    a { text-decoration: none; color: inherit; }
-
-    .announcement {
-      background: #000; color: #fff; text-align: center;
-      padding: 11px 15px; font-size: 11px; letter-spacing: 2px;
-    }
-
-    header {
-      min-height: 82px; padding: 15px 7%; display: flex;
-      align-items: center; justify-content: space-between;
-      gap: 20px; border-bottom: 1px solid #eee;
-      background: #fff; position: relative; z-index: 10;
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif; font-size: 28px;
-      font-weight: 700; letter-spacing: 3px; white-space: nowrap;
-    }
-
-    nav { display: flex; gap: 28px; align-items: center; }
-    nav a { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
-    nav a:hover { opacity: .55; }
-    .header-icons { font-size: 20px; }
-
-    /* HERO VIDEO */
-    .hero {
-      height: 650px; min-height: 500px; position: relative;
-      overflow: hidden; background: #222; display: flex;
-      align-items: center; justify-content: center;
-      text-align: center; color: #fff;
-    }
-
-    .hero video {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center 35%;
-    }
-
-    .hero::after {
-      content: ""; position: absolute; inset: 0;
-      background: rgba(0,0,0,.42);
-    }
-
-    .hero-content {
-      position: relative; z-index: 2; padding: 20px;
-      max-width: 750px;
-    }
-
-    .eyebrow { font-size: 11px; letter-spacing: 5px; margin-bottom: 22px; }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(42px, 7vw, 82px);
-      font-weight: 500; line-height: 1.1; margin-bottom: 22px;
-    }
-
-    .hero p { font-size: 14px; letter-spacing: 2px; margin-bottom: 32px; }
-
-    .btn {
-      display: inline-block; padding: 15px 35px; background: #fff;
-      color: #000; font-size: 11px; font-weight: 700;
-      letter-spacing: 2px; border: 1px solid #fff; transition: .3s;
-    }
-
-    .btn:hover { background: transparent; color: #fff; }
-
-    .section { padding: 85px 7%; }
-    .section-heading { text-align: center; margin-bottom: 45px; }
-    .section-heading span { font-size: 10px; letter-spacing: 4px; color: #777; }
-
-    .section-heading h2 {
-      font-family: 'Playfair Display', serif; font-size: 38px;
-      font-weight: 500; margin-top: 12px;
-    }
-
-    /* CATEGORIES */
-    .categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-
-    .category {
-      height: 420px; position: relative; overflow: hidden; background: #eee;
-    }
-
-    .category img {
-      width: 100%; height: 100%; object-fit: cover; transition: transform .6s;
-    }
-
-    .category:hover img { transform: scale(1.05); }
-
-    .category-label {
-      position: absolute; bottom: 25px; left: 25px;
-      background: #fff; padding: 13px 22px;
-      font-size: 12px; letter-spacing: 2px;
-    }
-
-    /* PRODUCTS */
-    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    .product-image { height: 330px; overflow: hidden; background: #f3f3f3; }
-
-    .product-image img {
-      width: 100%; height: 100%; object-fit: cover; transition: .5s;
-    }
-
-    .product-card:hover img { transform: scale(1.05); }
-    .product-info { padding: 16px 0; }
-    .product-info h3 { font-size: 13px; font-weight: 500; margin-bottom: 7px; }
-    .product-info p { font-size: 12px; color: #777; }
-    .product-note { text-align: center; font-size: 11px; color: #888; margin-top: 25px; }
-
-    /* BRAND STORY */
-    .story {
-      background: #f4f4f4; display: grid;
-      grid-template-columns: 1fr 1fr; align-items: center; gap: 55px;
-    }
-
-    .story img { width: 100%; height: 470px; object-fit: cover; }
-    .story-text span { font-size: 10px; letter-spacing: 4px; color: #777; }
-
-    .story-text h2 {
-      font-family: 'Playfair Display', serif; font-size: 42px;
-      font-weight: 500; line-height: 1.2; margin: 20px 0;
-    }
-
-    .story-text p {
-      font-size: 14px; line-height: 1.9; color: #555; margin-bottom: 25px;
-    }
-
-    .black-btn {
-      display: inline-block; background: #000; color: #fff;
-      padding: 15px 30px; font-size: 11px; letter-spacing: 2px;
-    }
-
-    /* NEWSLETTER */
-    .newsletter { text-align: center; padding: 90px 20px; }
-
-    .newsletter h2 {
-      font-family: 'Playfair Display', serif; font-size: 38px;
-      font-weight: 500; margin-bottom: 15px;
-    }
-
-    .newsletter p { color: #777; font-size: 13px; margin-bottom: 25px; }
-
-    .newsletter form {
-      display: flex; justify-content: center; max-width: 480px; margin: auto;
-    }
-
-    .newsletter input {
-      flex: 1; min-width: 0; padding: 15px;
-      border: 1px solid #ccc; outline: none;
-    }
-
-    .newsletter button {
-      background: #000; color: #fff; border: 1px solid #000;
-      padding: 0 22px; cursor: pointer; font-size: 11px; letter-spacing: 1px;
-    }
-
-    /* FOOTER */
-    footer { background: #000; color: #fff; padding: 55px 7% 25px; }
-
-    .footer-main {
-      display: grid; grid-template-columns: 2fr 1fr 1fr;
-      gap: 35px; padding-bottom: 40px;
-    }
-
-    .footer-brand {
-      font-family: 'Playfair Display', serif; font-size: 28px;
-      letter-spacing: 3px; margin-bottom: 15px;
-    }
-
-    footer p { color: #aaa; font-size: 12px; line-height: 1.9; }
-    footer h4 { font-size: 11px; letter-spacing: 2px; margin-bottom: 18px; }
-    footer a { display: block; color: #aaa; font-size: 12px; margin-bottom: 12px; }
-    footer a:hover { color: #fff; }
-
-    .copyright {
-      border-top: 1px solid #333; padding-top: 22px;
-      text-align: center; font-size: 10px; color: #888; letter-spacing: 1px;
-    }
-
-    @media (max-width: 768px) {
-      header { padding: 15px 5%; flex-wrap: wrap; gap: 15px; }
-      .logo { font-size: 23px; }
-
-      nav {
-        order: 3; width: 100%; justify-content: center;
-        gap: 18px; flex-wrap: wrap;
-      }
-
-      nav a { font-size: 10px; }
-      .hero { height: 570px; min-height: 0; }
-      .hero video { object-position: center center; }
-      .hero .eyebrow { letter-spacing: 3px; }
-      .hero p { font-size: 12px; line-height: 1.7; }
-      .section { padding: 60px 5%; }
-      .section-heading h2 { font-size: 31px; }
-      .categories { grid-template-columns: 1fr; }
-      .category { height: 420px; }
-      .products { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .product-image { height: 240px; }
-      .story { grid-template-columns: 1fr; gap: 30px; }
-      .story img { height: 350px; }
-      .story-text h2 { font-size: 34px; }
-      .footer-main { grid-template-columns: 1fr 1fr; }
-      .footer-main > div:first-child { grid-column: 1 / -1; }
-    }
-
-    @media (max-width: 380px) {
-      .product-image { height: 190px; }
-      .newsletter form { flex-direction: column; gap: 10px; }
-      .newsletter button { padding: 15px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉLAN STUDIO | Modern Fashion</title>
+<meta name="description" content="Discover modern fashion and timeless elegance at ÉLAN STUDIO.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:#171717;background:#fff}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#111;color:#fff;text-align:center;padding:10px;font-size:12px;letter-spacing:1.5px}
+header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:4px}
+nav{display:flex;gap:28px}
+nav a{color:#222;text-decoration:none;font-size:12px;letter-spacing:1px}
+.header-actions{display:flex;gap:18px;align-items:center}
+.header-actions button{border:0;background:none;font-size:13px}
+.hero{height:570px;position:relative;background:#333;overflow:hidden;color:#fff}
+.hero video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.hero-content{position:absolute;z-index:1;left:9%;top:36%;max-width:520px}
+.hero-content p{letter-spacing:4px;font-size:12px;margin-bottom:20px}
+.hero-content h1{font-family:Georgia,serif;font-size:58px;font-weight:normal;line-height:1.1;margin-bottom:25px}
+.btn{display:inline-block;background:#111;color:#fff;border:1px solid #111;padding:14px 25px;text-decoration:none;font-size:12px;letter-spacing:1px}
+.btn.light{background:#fff;color:#111;border-color:#fff}
+.section{padding:75px 6%}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading p{font-size:11px;letter-spacing:3px;color:#777;margin-bottom:12px}
+.section-heading h2{font:normal 38px Georgia,serif}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category{height:360px;position:relative;overflow:hidden;background:#eee}
+.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.category:hover img{transform:scale(1.04)}
+.category span{position:absolute;bottom:25px;left:25px;color:white;font:30px Georgia,serif;text-shadow:0 2px 8px #333}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product img{width:100%;height:310px;object-fit:cover;background:#eee}
+.product h3{font-size:14px;font-weight:normal;margin:13px 0 7px}
+.price{font-size:14px;margin-bottom:12px}
+.product button{width:100%;padding:12px;background:#111;color:#fff;border:1px solid #111;font-size:11px;letter-spacing:1px}
+.product button:hover,.btn:hover{background:#444;color:#fff}
+.story{background:#f5f3ef;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px}
+.story img{width:100%;height:390px;object-fit:cover}
+.story h2{font:normal 42px Georgia,serif;margin:15px 0}
+.story p{color:#666;line-height:1.8;margin-bottom:25px;font-size:14px}
+.newsletter{text-align:center;background:#171717;color:#fff;padding:65px 20px}
+.newsletter h2{font:normal 34px Georgia,serif;margin-bottom:12px}
+.newsletter p{color:#ccc;font-size:13px;margin-bottom:22px}
+.newsletter form{display:flex;max-width:430px;margin:auto}
+.newsletter input{flex:1;min-width:0;padding:14px;border:0}
+.newsletter button{padding:14px 20px;border:0;background:#c8b99e;color:#111}
+footer{background:#111;color:#fff;padding:45px 6%;text-align:center}
+footer .logo{margin-bottom:15px}
+footer p{font-size:12px;color:#aaa;line-height:2}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}
+.overlay.show{display:block}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;padding:25px;overflow:auto}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:18px}
+.drawer-head h2{font:normal 26px Georgia,serif}
+.close{border:0;background:none;font-size:25px}
+.cart-item{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid #eee}
+.cart-item img{width:85px;height:100px;object-fit:cover}
+.cart-item h4{font-size:14px;margin:5px 0}
+.cart-item p{font-size:13px;margin:7px 0}
+.cart-item button{border:0;background:none;text-decoration:underline;font-size:12px}
+.cart-total{display:flex;justify-content:space-between;margin:22px 0;font-weight:bold}
+.full{width:100%;padding:15px;background:#111;color:#fff;border:0;margin-top:10px}
+.empty{text-align:center;padding:50px 0;color:#777}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;overflow:auto;padding:25px}
+.modal.show{display:block}
+.modal-box{max-width:650px;background:white;margin:25px auto;padding:30px}
+.modal-box h2{font:normal 30px Georgia,serif;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:15px}
+.form-group.fullwidth{grid-column:1/-1}
+.form-group label{display:block;font-size:12px;margin-bottom:7px}
+.form-group input,.form-group select{width:100%;padding:13px;border:1px solid #ddd;background:white}
+.notice{font-size:12px;color:#777;line-height:1.6;margin:15px 0}
+.success{text-align:center;padding:25px 0}
+.success h2{margin:15px 0}
+@media(max-width:800px){
+nav{display:none}
+.hero{height:490px}
+.hero-content h1{font-size:43px}
+.categories{grid-template-columns:1fr}
+.category{height:330px}
+.products{grid-template-columns:repeat(2,1fr);gap:13px}
+.product img{height:240px}
+.story{grid-template-columns:1fr}
+.story img{height:300px}
+.section{padding:55px 5%}
+}
+@media(max-width:420px){
+.logo{font-size:21px;letter-spacing:2px}
+.hero-content h1{font-size:36px}
+.form-grid{grid-template-columns:1fr}
+.form-group.fullwidth{grid-column:auto}
+}
+</style>
 </head>
-
 <body>
 
-  <div class="announcement">
-    DISCOVER YOUR STYLE — ÉLAN STUDIO
-  </div>
+<div class="topbar">COMPLIMENTARY SHIPPING ON ORDERS OVER $150</div>
 
-  <header>
-    <a href="#" class="logo">ÉLAN STUDIO</a>
+<header>
+<div class="logo">ÉLAN STUDIO</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#collections">COLLECTIONS</a>
+<a href="#shop">SHOP</a>
+<a href="#story">OUR STORY</a>
+</nav>
+<div class="header-actions">
+<button onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
+</div>
+</header>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#collections">Collections</a>
-      <a href="#products">New Arrivals</a>
-      <a href="#story">Our Story</a>
-    </nav>
+<section class="hero" id="home">
+<video autoplay muted loop playsinline preload="metadata">
+<source src="15526546-hd_1080_1920_30fps.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+<div class="hero-content">
+<p>MODERN FASHION · TIMELESS ELEGANCE</p>
+<h1>Style That Speaks For You.</h1>
+<a href="#shop" class="btn light">EXPLORE COLLECTION</a>
+</div>
+</section>
 
-    <div class="header-icons">♡ 🛍</div>
-  </header>
+<section class="section" id="collections">
+<div class="section-heading">
+<p>DISCOVER YOUR STYLE</p>
+<h2>Explore Collections</h2>
+</div>
+<div class="categories">
+<div class="category">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Women's fashion">
+<span>Women</span>
+</div>
+<div class="category">
+<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900" alt="Modern fashion">
+<span>Modern Style</span>
+</div>
+<div class="category">
+<img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=900" alt="Kids fashion">
+<span>Kids</span>
+</div>
+</div>
+</section>
 
-  <!-- HOMEPAGE VIDEO -->
-  <section class="hero" id="home">
-    <video autoplay muted loop playsinline preload="metadata">
-      <source src="15526546-hd_1080_1920_30fps.mp4" type="video/mp4">
-      Your browser does not support video.
-    </video>
+<section class="section" id="shop">
+<div class="section-heading">
+<p>CURATED FOR YOU</p>
+<h2>Featured Collection</h2>
+</div>
+<div class="products" id="productGrid"></div>
+</section>
 
-    <div class="hero-content">
-      <div class="eyebrow">THE NEW COLLECTION</div>
-      <h1>Style That<br>Speaks For You.</h1>
-      <p>MODERN FASHION · TIMELESS ELEGANCE</p>
-      <a href="#collections" class="btn">EXPLORE COLLECTION</a>
-    </div>
-  </section>
+<section class="section story" id="story">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000" alt="Fashion studio">
+<div>
+<p style="letter-spacing:3px;font-size:11px">THE ÉLAN EXPERIENCE</p>
+<h2>Elegance in Every Detail.</h2>
+<p>At ÉLAN STUDIO, we believe fashion is more than what you wear. It is a reflection of your personality, confidence and individuality. Discover thoughtfully selected styles designed to inspire.</p>
+<a href="#shop" class="btn">DISCOVER MORE</a>
+</div>
+</section>
 
-  <!-- COLLECTIONS -->
-  <section class="section" id="collections">
-    <div class="section-heading">
-      <span>EXPLORE OUR WORLD</span>
-      <h2>Shop By Collection</h2>
-    </div>
+<section class="newsletter">
+<h2>Join Our World</h2>
+<p>Subscribe for collection updates and exclusive offers.</p>
+<form id="newsletterForm">
+<input type="email" placeholder="Your email address" required>
+<button type="submit">SUBSCRIBE</button>
+</form>
+</section>
 
-    <div class="categories">
-      <a href="#products" class="category">
-        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Women's fashion">
-        <div class="category-label">WOMEN</div>
-      </a>
+<footer>
+<div class="logo">ÉLAN STUDIO</div>
+<p>Modern Fashion · Timeless Elegance</p>
+<p>Independent fashion e-commerce portfolio concept.</p>
+<p>© 2026 ÉLAN STUDIO. All rights reserved.</p>
+</footer>
 
-      <a href="#products" class="category">
-        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Modern fashion">
-        <div class="category-label">MODERN STYLE</div>
-      </a>
+<div class="overlay" id="cartOverlay" onclick="closeCart(event)">
+<div class="drawer" onclick="event.stopPropagation()">
+<div class="drawer-head">
+<h2>Your Shopping Bag</h2>
+<button class="close" onclick="closeCart()">×</button>
+</div>
+<div id="cartItems"></div>
+<div id="cartBottom"></div>
+</div>
+</div>
 
-      <a href="#products" class="category">
-        <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=85" alt="Kids fashion">
-        <div class="category-label">KIDS</div>
-      </a>
-    </div>
-  </section>
+<div class="modal" id="checkoutModal">
+<div class="modal-box">
+<div class="drawer-head">
+<h2 id="checkoutTitle">Checkout</h2>
+<button class="close" onclick="closeCheckout()">×</button>
+</div>
+<div id="checkoutContent"></div>
+</div>
+</div>
 
-  <!-- NEW ARRIVALS -->
-  <section class="section" id="products">
-    <div class="section-heading">
-      <span>JUST ARRIVED</span>
-      <h2>Featured Pieces</h2>
-    </div>
+<script>
+const products=[
+{id:1,name:"Classic Everyday Dress",price:59,image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=700"},
+{id:2,name:"Minimal Summer Outfit",price:45,image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"},
+{id:3,name:"Elegant Casual Wear",price:69,image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700"},
+{id:4,name:"Modern Statement Look",price:79,image:"https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=700"}
+];
 
-    <div class="products">
-      <div class="product-card">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85" alt="Elegant outfit">
-        </div>
-        <div class="product-info">
-          <h3>Elegant Everyday Look</h3>
-          <p>Discover the collection</p>
-        </div>
-      </div>
+let cart=JSON.parse(localStorage.getItem("elanCart")||"[]");
 
-      <div class="product-card">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Contemporary outfit">
-        </div>
-        <div class="product-info">
-          <h3>Contemporary Edit</h3>
-          <p>Discover the collection</p>
-        </div>
-      </div>
+function renderProducts(){
+document.getElementById("productGrid").innerHTML=products.map(p=>`
+<div class="product">
+<img src="${p.image}" alt="${p.name}">
+<h3>${p.name}</h3>
+<div class="price">$${p.price.toFixed(2)}</div>
+<button onclick="addToCart(${p.id})">ADD TO BAG</button>
+</div>`).join("");
+}
 
-      <div class="product-card">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=85" alt="Fashion collection">
-        </div>
-        <div class="product-info">
-          <h3>Timeless Essentials</h3>
-          <p>Discover the collection</p>
-        </div>
-      </div>
+function saveCart(){
+localStorage.setItem("elanCart",JSON.stringify(cart));
+updateCart();
+}
 
-      <div class="product-card">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=85" alt="Classic fashion">
-        </div>
-        <div class="product-info">
-          <h3>Classic Statement</h3>
-          <p>Discover the collection</p>
-        </div>
-      </div>
-    </div>
+function addToCart(id){
+const product=products.find(p=>p.id===id);
+const item=cart.find(p=>p.id===id);
+if(item)item.qty++;
+else cart.push({...product,qty:1});
+saveCart();
+openCart();
+}
 
-    <p class="product-note">Portfolio concept — product images and collections are illustrative.</p>
-  </section>
+function updateCart(){
+document.getElementById("cartCount").textContent=cart.reduce((s,p)=>s+p.qty,0);
+document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`
+<div class="cart-item">
+<img src="${p.image}" alt="${p.name}">
+<div>
+<h4>${p.name}</h4>
+<p>$${p.price.toFixed(2)} × ${p.qty}</p>
+<p>Subtotal: $${(p.price*p.qty).toFixed(2)}</p>
+<button onclick="changeQty(${p.id},-1)">−</button>
+<button onclick="changeQty(${p.id},1)">+</button>
+<button onclick="removeItem(${p.id})">Remove</button>
+</div>
+</div>`).join(""):`<div class="empty">Your shopping bag is empty.</div>`;
 
-  <!-- BRAND STORY -->
-  <section class="section story" id="story">
-    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Élan Studio fashion story">
+const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+document.getElementById("cartBottom").innerHTML=cart.length?`
+<div class="cart-total"><span>Subtotal</span><span>$${total.toFixed(2)}</span></div>
+<p class="notice">Shipping and taxes will be calculated at checkout.</p>
+<button class="full" onclick="startCheckout()">PROCEED TO CHECKOUT</button>`:"";
+}
 
-    <div class="story-text">
-      <span>THE ÉLAN PHILOSOPHY</span>
-      <h2>Fashion Is More Than What You Wear.</h2>
-      <p>
-        At ÉLAN STUDIO, we believe personal style is a way to express who you are.
-        Discover a world of contemporary fashion, confident looks and timeless inspiration.
-      </p>
-      <a href="#collections" class="black-btn">DISCOVER MORE</a>
-    </div>
-  </section>
+function changeQty(id,amount){
+const item=cart.find(p=>p.id===id);
+if(!item)return;
+item.qty+=amount;
+if(item.qty<=0)cart=cart.filter(p=>p.id!==id);
+saveCart();
+}
 
-  <!-- NEWSLETTER -->
-  <section class="newsletter">
-    <h2>Stay In Style</h2>
-    <p>Join our newsletter for new collections and fashion inspiration.</p>
+function removeItem(id){
+cart=cart.filter(p=>p.id!==id);
+saveCart();
+}
 
-    <form onsubmit="event.preventDefault(); alert('Thank you for subscribing to ÉLAN STUDIO!');">
-      <input type="email" placeholder="Enter your email address" required>
-      <button type="submit">SUBSCRIBE</button>
-    </form>
-  </section>
+function openCart(){
+updateCart();
+document.getElementById("cartOverlay").classList.add("show");
+}
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-main">
-      <div>
-        <div class="footer-brand">ÉLAN STUDIO</div>
-        <p>Modern Fashion · Timeless Elegance.</p>
-        <p>A contemporary fashion website portfolio concept.</p>
-      </div>
+function closeCart(event){
+if(event && event.target!==document.getElementById("cartOverlay"))return;
+document.getElementById("cartOverlay").classList.remove("show");
+}
 
-      <div>
-        <h4>EXPLORE</h4>
-        <a href="#home">Home</a>
-        <a href="#collections">Collections</a>
-        <a href="#products">New Arrivals</a>
-        <a href="#story">Our Story</a>
-      </div>
+function closeCheckout(){
+document.getElementById("checkoutModal").classList.remove("show");
+}
 
-      <div>
-        <h4>INFORMATION</h4>
-        <a href="#story">About Us</a>
-        <a href="#products">Featured Pieces</a>
-        <a href="#home">Back to Top</a>
-      </div>
-    </div>
+function startCheckout(){
+if(!cart.length)return;
+closeCart();
+document.getElementById("checkoutTitle").textContent="Shipping & Checkout";
+const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+document.getElementById("checkoutContent").innerHTML=`
+<form id="checkoutForm">
+<div class="form-grid">
+<div class="form-group"><label>First Name *</label><input name="first" required></div>
+<div class="form-group"><label>Last Name *</label><input name="last" required></div>
+<div class="form-group fullwidth"><label>Email Address *</label><input type="email" name="email" required></div>
+<div class="form-group fullwidth"><label>Street Address *</label><input name="address" required></div>
+<div class="form-group"><label>City *</label><input name="city" required></div>
+<div class="form-group"><label>Postal Code *</label><input name="postal" required></div>
+<div class="form-group"><label>Country *</label>
+<select name="country" required>
+<option value="">Select country</option>
+<option>United States</option><option>United Kingdom</option>
+<option>Canada</option><option>Australia</option>
+<option>Pakistan</option><option>United Arab Emirates</option>
+<option>Other</option>
+</select></div>
+<div class="form-group"><label>Phone Number</label><input name="phone" type="tel"></div>
+<div class="form-group fullwidth"><label>Payment Method (Demo)</label>
+<select name="payment" required>
+<option value="">Choose payment method</option>
+<option>Credit / Debit Card (Demo)</option>
+<option>PayPal (Demo)</option>
+<option>Apple Pay (Demo)</option>
+<option>Google Pay (Demo)</option>
+</select></div>
+</div>
+<div class="cart-total"><span>Order Total</span><span>$${total.toFixed(2)}</span></div>
+<p class="notice">Portfolio demo only. No real payment will be collected. Do not enter card details.</p>
+<button class="full" type="submit">PLACE DEMO ORDER</button>
+</form>`;
+document.getElementById("checkoutModal").classList.add("show");
+document.getElementById("checkoutForm").addEventListener("submit",placeOrder);
+}
 
-    <div class="copyright">
-      © 2026 ÉLAN STUDIO. PORTFOLIO CONCEPT.
-    </div>
-  </footer>
+function placeOrder(event){
+event.preventDefault();
+const form=new FormData(event.target);
+const name=form.get("first")+" "+form.get("last");
+const orderNumber="ELAN-"+Math.floor(100000+Math.random()*900000);
+document.getElementById("checkoutTitle").textContent="Order Confirmation";
+document.getElementById("checkoutContent").innerHTML=`
+<div class="success">
+<div style="font-size:48px">✓</div>
+<h2>Thank You, ${name}!</h2>
+<p>Your demo order has been created successfully.</p>
+<p style="margin:15px 0"><strong>Order Reference: ${orderNumber}</strong></p>
+<p class="notice">This is a simulated portfolio order. No payment was processed and no order was sent to a store.</p>
+<button class="full" onclick="finishOrder()">CONTINUE SHOPPING</button>
+</div>`;
+cart=[];
+saveCart();
+}
 
+function finishOrder(){
+closeCheckout();
+window.location.hash="shop";
+}
+
+document.getElementById("newsletterForm").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Thank you for subscribing! This is a demo form.");
+this.reset();
+});
+
+renderProducts();
+updateCart();
+</script>
 </body>
 </html>
