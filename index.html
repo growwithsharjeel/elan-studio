@@ -4,15 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ÉLAN STUDIO | Modern Fashion</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,Helvetica,sans-serif;color:#171717;background:#fff}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;font:inherit}
-header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #eee}
+
+header{
+height:75px;padding:0 6%;display:flex;align-items:center;
+justify-content:space-between;background:#fff;position:sticky;
+top:0;z-index:20;border-bottom:1px solid #eee
+}
 .logo{font-size:25px;font-weight:800;letter-spacing:4px}
 nav{display:flex;gap:28px;font-size:13px;text-transform:uppercase;letter-spacing:1px}
 .cart-button{border:0;background:#111;color:white;padding:12px 18px;font-size:12px;letter-spacing:1px}
+
 .hero{height:620px;position:relative;overflow:hidden;background:#222}
 .hero video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.08))}
@@ -20,17 +27,41 @@ nav{display:flex;gap:28px;font-size:13px;text-transform:uppercase;letter-spacing
 .hero-content p{letter-spacing:4px;font-size:12px;margin-bottom:18px}
 .hero-content h1{font-size:clamp(40px,7vw,76px);line-height:1.05;margin-bottom:24px}
 .primary-btn{display:inline-block;background:white;color:#111;padding:15px 28px;font-size:12px;letter-spacing:2px;border:0}
+
 .section{padding:75px 6%}
 .section-heading{text-align:center;margin-bottom:38px}
 .section-heading p{font-size:11px;letter-spacing:3px;color:#777;margin-bottom:12px}
 .section-heading h2{font-size:30px;letter-spacing:2px}
+
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.category{height:390px;position:relative;overflow:hidden;background:#eee}
-.category video{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.03)}
-.category:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-.category-label{position:absolute;z-index:2;bottom:25px;left:25px;color:white}
+.category{
+height:390px;position:relative;overflow:hidden;
+background:#222;isolation:isolate
+}
+
+/* Blurred background video */
+.category .video-bg{
+position:absolute;inset:0;width:100%;height:100%;
+object-fit:cover;object-position:center;
+filter:blur(18px) brightness(.65);
+transform:scale(1.15);z-index:0
+}
+
+/* Full video frame: no face cropping */
+.category .video-main{
+position:relative;z-index:1;width:100%;height:100%;
+object-fit:contain;object-position:center;display:block
+}
+
+.category:after{
+content:"";position:absolute;inset:0;z-index:1;
+background:linear-gradient(transparent,rgba(0,0,0,.25));
+pointer-events:none
+}
+.category-label{position:absolute;z-index:3;bottom:25px;left:25px;color:white}
 .category-label h3{font-size:25px;margin-bottom:12px}
 .category-label a{font-size:11px;letter-spacing:2px;border-bottom:1px solid white;padding-bottom:5px}
+
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .product-card{border:1px solid #eee;padding-bottom:18px}
 .product-card img{width:100%;height:310px;object-fit:cover;display:block;background:#f3f3f3}
@@ -40,19 +71,30 @@ nav{display:flex;gap:28px;font-size:13px;text-transform:uppercase;letter-spacing
 .size-select{width:100%;padding:11px;border:1px solid #ddd;background:white;margin-bottom:10px}
 .add-btn{width:100%;padding:12px;background:#111;color:white;border:0;font-size:11px;letter-spacing:1px}
 .add-btn:hover,.cart-button:hover{background:#444}
+
 .about{background:#f6f5f2;text-align:center;padding:70px 10%}
 .about h2{font-size:28px;letter-spacing:2px;margin-bottom:18px}
 .about p{max-width:650px;margin:auto;line-height:1.8;color:#555;font-size:14px}
+
 .newsletter{text-align:center;padding:65px 6%}
 .newsletter h2{font-size:25px;margin-bottom:12px}
 .newsletter p{color:#777;font-size:14px;margin-bottom:22px}
 .newsletter input{padding:14px;width:min(300px,65%);border:1px solid #ccc}
 .newsletter button{padding:15px 20px;background:#111;color:white;border:0}
-footer{background:#111;color:white;padding:35px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+
+footer{
+background:#111;color:white;padding:35px 6%;
+display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px
+}
 footer p{color:#bbb;line-height:1.8}
+
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
 .overlay.show{display:block}
-.cart-panel{position:fixed;right:-450px;top:0;width:min(420px,100%);height:100%;background:white;z-index:50;padding:25px;overflow-y:auto;transition:right .3s}
+.cart-panel{
+position:fixed;right:-450px;top:0;width:min(420px,100%);
+height:100%;background:white;z-index:50;padding:25px;
+overflow-y:auto;transition:right .3s
+}
 .cart-panel.open{right:0}
 .cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:18px}
 .close-btn{border:0;background:none;font-size:25px}
@@ -66,23 +108,31 @@ footer p{color:#bbb;line-height:1.8}
 .cart-total{display:flex;justify-content:space-between;padding:22px 0;font-weight:bold}
 .checkout-btn{width:100%;padding:15px;background:#111;color:white;border:0;letter-spacing:1px}
 .empty-cart{text-align:center;padding:35px 0;color:#777}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;align-items:center;justify-content:center;padding:15px}
+
+.modal{
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);
+z-index:60;align-items:center;justify-content:center;padding:15px
+}
 .modal.show{display:flex}
 .modal-box{background:white;width:min(500px,100%);max-height:90vh;overflow:auto;padding:28px}
 .modal-box h2{margin-bottom:10px}
 .modal-box p{font-size:13px;color:#666;margin-bottom:20px;line-height:1.6}
-.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;font:inherit}
+.modal-box input,.modal-box textarea,.modal-box select{
+width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;font:inherit
+}
 .modal-box textarea{height:75px;resize:vertical}
 .modal-actions{display:flex;gap:10px}
 .modal-actions button{flex:1;padding:13px;border:0}
 .confirm-btn{background:#111;color:white}
 .cancel-btn{background:#eee}
+
 @media(max-width:850px){
 nav{gap:12px;font-size:10px}
 .categories{grid-template-columns:repeat(2,1fr)}
 .products{grid-template-columns:repeat(2,1fr)}
 .category{height:330px}
 }
+
 @media(max-width:550px){
 header{height:65px;padding:0 4%}
 .logo{font-size:19px;letter-spacing:2px}
@@ -99,6 +149,7 @@ nav{display:none}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -128,25 +179,39 @@ nav{display:none}
 <p>DISCOVER YOUR STYLE</p>
 <h2>EXPLORE COLLECTION</h2>
 </div>
+
 <div class="categories">
+
 <div class="category">
-<video autoplay muted loop playsinline>
+<video class="video-bg" autoplay muted loop playsinline>
+<source src="5901092-hd_1080_1920_30fps.mp4" type="video/mp4">
+</video>
+<video class="video-main" autoplay muted loop playsinline>
 <source src="5901092-hd_1080_1920_30fps.mp4" type="video/mp4">
 </video>
 <div class="category-label"><h3>Women</h3><a href="#featured">DISCOVER MORE</a></div>
 </div>
+
 <div class="category">
-<video autoplay muted loop playsinline>
+<video class="video-bg" autoplay muted loop playsinline>
+<source src="7681932-hd_1080_1920_25fps.mp4" type="video/mp4">
+</video>
+<video class="video-main" autoplay muted loop playsinline>
 <source src="7681932-hd_1080_1920_25fps.mp4" type="video/mp4">
 </video>
 <div class="category-label"><h3>Modern Style</h3><a href="#featured">DISCOVER MORE</a></div>
 </div>
+
 <div class="category">
-<video autoplay muted loop playsinline>
+<video class="video-bg" autoplay muted loop playsinline>
+<source src="7695865-hd_1080_1920_24fps.mp4" type="video/mp4">
+</video>
+<video class="video-main" autoplay muted loop playsinline>
 <source src="7695865-hd_1080_1920_24fps.mp4" type="video/mp4">
 </video>
 <div class="category-label"><h3>Kids</h3><a href="#featured">DISCOVER MORE</a></div>
 </div>
+
 </div>
 </section>
 
@@ -155,6 +220,7 @@ nav{display:none}
 <p>HANDPICKED FOR YOU</p>
 <h2>FEATURED COLLECTION</h2>
 </div>
+
 <div class="products">
 
 <div class="product-card">
@@ -163,7 +229,8 @@ nav{display:none}
 <h3>Classic Everyday Dress</h3>
 <div class="price">$59.00</div>
 <select class="size-select" aria-label="Choose size">
-<option value="">Select Size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+<option value="">Select Size</option>
+<option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
 </select>
 <button class="add-btn" onclick="addToCart(this)">ADD TO BAG</button>
 </div>
@@ -175,7 +242,8 @@ nav{display:none}
 <h3>Minimal Summer Outfit</h3>
 <div class="price">$45.00</div>
 <select class="size-select" aria-label="Choose size">
-<option value="">Select Size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+<option value="">Select Size</option>
+<option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
 </select>
 <button class="add-btn" onclick="addToCart(this)">ADD TO BAG</button>
 </div>
@@ -187,7 +255,8 @@ nav{display:none}
 <h3>Elegant Casual Wear</h3>
 <div class="price">$69.00</div>
 <select class="size-select" aria-label="Choose size">
-<option value="">Select Size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+<option value="">Select Size</option>
+<option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
 </select>
 <button class="add-btn" onclick="addToCart(this)">ADD TO BAG</button>
 </div>
@@ -199,7 +268,8 @@ nav{display:none}
 <h3>Modern Statement Look</h3>
 <div class="price">$79.00</div>
 <select class="size-select" aria-label="Choose size">
-<option value="">Select Size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+<option value="">Select Size</option>
+<option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
 </select>
 <button class="add-btn" onclick="addToCart(this)">ADD TO BAG</button>
 </div>
@@ -228,6 +298,7 @@ nav{display:none}
 </footer>
 
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
 <aside class="cart-panel" id="cartPanel">
 <div class="cart-head">
 <h2>YOUR BAG</h2>
@@ -292,6 +363,7 @@ document.getElementById("cartCount").textContent =
 cart.reduce((sum,item)=>sum+item.quantity,0);
 
 const container = document.getElementById("cartItems");
+
 if(cart.length === 0){
 container.innerHTML = '<div class="empty-cart">Your bag is currently empty.</div>';
 }else{
@@ -311,6 +383,7 @@ container.innerHTML = cart.map((item,index)=>`
 </div>
 </div>`).join("");
 }
+
 const total = cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
 document.getElementById("cartTotal").textContent = "$"+total.toFixed(2);
 }
@@ -367,5 +440,6 @@ event.target.reset();
 
 updateCart();
 </script>
+
 </body>
 </html>
