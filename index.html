@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ÉLAN STUDIO | Modern Fashion</title>
 <meta name="description" content="Discover modern fashion and timeless elegance at ÉLAN STUDIO.">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;color:#171717;background:#fff}
@@ -15,7 +16,6 @@ header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:
 .logo{font-family:Georgia,serif;font-size:27px;letter-spacing:4px}
 nav{display:flex;gap:28px}
 nav a{color:#222;text-decoration:none;font-size:12px;letter-spacing:1px}
-.header-actions{display:flex;gap:18px;align-items:center}
 .header-actions button{border:0;background:none;font-size:13px}
 .hero{height:570px;position:relative;background:#333;overflow:hidden;color:#fff}
 .hero video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
@@ -30,14 +30,16 @@ nav a{color:#222;text-decoration:none;font-size:12px;letter-spacing:1px}
 .section-heading p{font-size:11px;letter-spacing:3px;color:#777;margin-bottom:12px}
 .section-heading h2{font:normal 38px Georgia,serif}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.category{height:360px;position:relative;overflow:hidden;background:#eee}
-.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.category:hover img{transform:scale(1.04)}
-.category span{position:absolute;bottom:25px;left:25px;color:white;font:30px Georgia,serif;text-shadow:0 2px 8px #333}
+.category{height:390px;position:relative;overflow:hidden;background:#eee}
+.category video{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.category:hover video{transform:scale(1.04)}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.5))}
+.category span{position:absolute;bottom:25px;left:25px;color:white;font:30px Georgia,serif;z-index:1}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .product img{width:100%;height:310px;object-fit:cover;background:#eee}
 .product h3{font-size:14px;font-weight:normal;margin:13px 0 7px}
 .price{font-size:14px;margin-bottom:12px}
+.size-select{width:100%;padding:11px;border:1px solid #ddd;background:#fff;margin-bottom:10px;font-size:12px}
 .product button{width:100%;padding:12px;background:#111;color:#fff;border:1px solid #111;font-size:11px;letter-spacing:1px}
 .product button:hover,.btn:hover{background:#444;color:#fff}
 .story{background:#f5f3ef;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px}
@@ -63,10 +65,10 @@ footer p{font-size:12px;color:#aaa;line-height:2}
 .cart-item img{width:85px;height:100px;object-fit:cover}
 .cart-item h4{font-size:14px;margin:5px 0}
 .cart-item p{font-size:13px;margin:7px 0}
-.cart-item button{border:0;background:none;text-decoration:underline;font-size:12px}
+.cart-item button{border:0;background:none;text-decoration:underline;font-size:12px;margin-right:8px}
 .cart-total{display:flex;justify-content:space-between;margin:22px 0;font-weight:bold}
-.full{width:100%;padding:15px;background:#111;color:#fff;border:0;margin-top:10px}
 .empty{text-align:center;padding:50px 0;color:#777}
+.full{width:100%;padding:15px;background:#111;color:#fff;border:0;margin-top:10px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;overflow:auto;padding:25px}
 .modal.show{display:block}
 .modal-box{max-width:650px;background:white;margin:25px auto;padding:30px}
@@ -84,7 +86,7 @@ nav{display:none}
 .hero{height:490px}
 .hero-content h1{font-size:43px}
 .categories{grid-template-columns:1fr}
-.category{height:330px}
+.category{height:360px}
 .products{grid-template-columns:repeat(2,1fr);gap:13px}
 .product img{height:240px}
 .story{grid-template-columns:1fr}
@@ -99,6 +101,7 @@ nav{display:none}
 }
 </style>
 </head>
+
 <body>
 
 <div class="topbar">COMPLIMENTARY SHIPPING ON ORDERS OVER $150</div>
@@ -119,7 +122,6 @@ nav{display:none}
 <section class="hero" id="home">
 <video autoplay muted loop playsinline preload="metadata">
 <source src="15526546-hd_1080_1920_30fps.mp4" type="video/mp4">
-Your browser does not support video.
 </video>
 <div class="hero-content">
 <p>MODERN FASHION · TIMELESS ELEGANCE</p>
@@ -131,19 +133,28 @@ Your browser does not support video.
 <section class="section" id="collections">
 <div class="section-heading">
 <p>DISCOVER YOUR STYLE</p>
-<h2>Explore Collections</h2>
+<h2>Explore Collection</h2>
 </div>
+
 <div class="categories">
 <div class="category">
-<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Women's fashion">
+<video autoplay muted loop playsinline preload="metadata">
+<source src="5901092-hd_1080_1920_30fps.mp4" type="video/mp4">
+</video>
 <span>Women</span>
 </div>
+
 <div class="category">
-<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900" alt="Modern fashion">
+<video autoplay muted loop playsinline preload="metadata">
+<source src="7681932-hd_1080_1920_25fps.mp4" type="video/mp4">
+</video>
 <span>Modern Style</span>
 </div>
+
 <div class="category">
-<img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=900" alt="Kids fashion">
+<video autoplay muted loop playsinline preload="metadata">
+<source src="7695865-hd_1080_1920_24fps.mp4" type="video/mp4">
+</video>
 <span>Kids</span>
 </div>
 </div>
@@ -212,6 +223,7 @@ const products=[
 {id:4,name:"Modern Statement Look",price:79,image:"https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=700"}
 ];
 
+const sizes=["XS","S","M","L","XL","XXL"];
 let cart=JSON.parse(localStorage.getItem("elanCart")||"[]");
 
 function renderProducts(){
@@ -220,6 +232,10 @@ document.getElementById("productGrid").innerHTML=products.map(p=>`
 <img src="${p.image}" alt="${p.name}">
 <h3>${p.name}</h3>
 <div class="price">$${p.price.toFixed(2)}</div>
+<select class="size-select" id="size-${p.id}">
+<option value="">Select Size</option>
+${sizes.map(s=>`<option value="${s}">${s}</option>`).join("")}
+</select>
 <button onclick="addToCart(${p.id})">ADD TO BAG</button>
 </div>`).join("");
 }
@@ -231,45 +247,56 @@ updateCart();
 
 function addToCart(id){
 const product=products.find(p=>p.id===id);
-const item=cart.find(p=>p.id===id);
+const size=document.getElementById("size-"+id).value;
+
+if(!size){
+alert("Please select a size before adding this product to your bag.");
+return;
+}
+
+const item=cart.find(p=>p.id===id && p.size===size);
 if(item)item.qty++;
-else cart.push({...product,qty:1});
+else cart.push({...product,size,qty:1});
+
 saveCart();
 openCart();
 }
 
 function updateCart(){
 document.getElementById("cartCount").textContent=cart.reduce((s,p)=>s+p.qty,0);
+
 document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`
 <div class="cart-item">
 <img src="${p.image}" alt="${p.name}">
 <div>
 <h4>${p.name}</h4>
+<p>Size: <strong>${p.size}</strong></p>
 <p>$${p.price.toFixed(2)} × ${p.qty}</p>
 <p>Subtotal: $${(p.price*p.qty).toFixed(2)}</p>
-<button onclick="changeQty(${p.id},-1)">−</button>
-<button onclick="changeQty(${p.id},1)">+</button>
-<button onclick="removeItem(${p.id})">Remove</button>
+<button onclick="changeQty(${p.id},'${p.size}',-1)">−</button>
+<button onclick="changeQty(${p.id},'${p.size}',1)">+</button>
+<button onclick="removeItem(${p.id},'${p.size}')">Remove</button>
 </div>
 </div>`).join(""):`<div class="empty">Your shopping bag is empty.</div>`;
 
 const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+
 document.getElementById("cartBottom").innerHTML=cart.length?`
 <div class="cart-total"><span>Subtotal</span><span>$${total.toFixed(2)}</span></div>
 <p class="notice">Shipping and taxes will be calculated at checkout.</p>
 <button class="full" onclick="startCheckout()">PROCEED TO CHECKOUT</button>`:"";
 }
 
-function changeQty(id,amount){
-const item=cart.find(p=>p.id===id);
+function changeQty(id,size,amount){
+const item=cart.find(p=>p.id===id && p.size===size);
 if(!item)return;
 item.qty+=amount;
-if(item.qty<=0)cart=cart.filter(p=>p.id!==id);
+if(item.qty<=0)cart=cart.filter(p=>!(p.id===id && p.size===size));
 saveCart();
 }
 
-function removeItem(id){
-cart=cart.filter(p=>p.id!==id);
+function removeItem(id,size){
+cart=cart.filter(p=>!(p.id===id && p.size===size));
 saveCart();
 }
 
@@ -290,9 +317,14 @@ document.getElementById("checkoutModal").classList.remove("show");
 function startCheckout(){
 if(!cart.length)return;
 closeCart();
+
 document.getElementById("checkoutTitle").textContent="Shipping & Checkout";
+
 const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+const summary=cart.map(p=>`${p.name} — Size ${p.size} × ${p.qty}`).join("<br>");
+
 document.getElementById("checkoutContent").innerHTML=`
+<p class="notice">${summary}</p>
 <form id="checkoutForm">
 <div class="form-grid">
 <div class="form-group"><label>First Name *</label><input name="first" required></div>
@@ -304,9 +336,12 @@ document.getElementById("checkoutContent").innerHTML=`
 <div class="form-group"><label>Country *</label>
 <select name="country" required>
 <option value="">Select country</option>
-<option>United States</option><option>United Kingdom</option>
-<option>Canada</option><option>Australia</option>
-<option>Pakistan</option><option>United Arab Emirates</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>Pakistan</option>
+<option>United Arab Emirates</option>
 <option>Other</option>
 </select></div>
 <div class="form-group"><label>Phone Number</label><input name="phone" type="tel"></div>
@@ -319,20 +354,25 @@ document.getElementById("checkoutContent").innerHTML=`
 <option>Google Pay (Demo)</option>
 </select></div>
 </div>
+
 <div class="cart-total"><span>Order Total</span><span>$${total.toFixed(2)}</span></div>
 <p class="notice">Portfolio demo only. No real payment will be collected. Do not enter card details.</p>
 <button class="full" type="submit">PLACE DEMO ORDER</button>
 </form>`;
+
 document.getElementById("checkoutModal").classList.add("show");
 document.getElementById("checkoutForm").addEventListener("submit",placeOrder);
 }
 
 function placeOrder(event){
 event.preventDefault();
+
 const form=new FormData(event.target);
 const name=form.get("first")+" "+form.get("last");
 const orderNumber="ELAN-"+Math.floor(100000+Math.random()*900000);
+
 document.getElementById("checkoutTitle").textContent="Order Confirmation";
+
 document.getElementById("checkoutContent").innerHTML=`
 <div class="success">
 <div style="font-size:48px">✓</div>
@@ -342,6 +382,7 @@ document.getElementById("checkoutContent").innerHTML=`
 <p class="notice">This is a simulated portfolio order. No payment was processed and no order was sent to a store.</p>
 <button class="full" onclick="finishOrder()">CONTINUE SHOPPING</button>
 </div>`;
+
 cart=[];
 saveCart();
 }
@@ -360,5 +401,6 @@ this.reset();
 renderProducts();
 updateCart();
 </script>
+
 </body>
 </html>
